@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <title>Server Room Dashboard</title>
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>Server Room Monitoring</h1>
+  <div id="current">Waiting for data...</div>
+  <h2>Alerts</h2>
+  <ul id="alerts"></ul>
+
+<script>
+  // CONNECT EXPLICITLY TO FLASK SOCKET
+  const socket = io("http://localhost:5000");
+
+  socket.on('connect', () => {
+      console.log("Connected to SocketIO server!");
+  });
+
+  socket.on('telemetry', data => {
+    console.log("Telemetry received:", data);
+    document.getElementById('current').innerText = JSON.stringify(data);
+  });
+
+  socket.on('alert', a => {
+    console.log("Alert received:", a);
+    const li = document.createElement('li');
+    li.innerText = JSON.stringify(a);
+    document.getElementById('alerts').prepend(li);
+
+    // optional notif
+    if (Notification && Notification.permission === "granted") {
+      new Notification("Server Room Alert", { body: a.alert_code + ": " + a.reason });
+    }
+  });
+
+  // ask notif permission
+  if (Notification && Notification.permission !== "granted") {
+    Notification.requestPermission();
+  }
+</script>
+</body>
+</html>
