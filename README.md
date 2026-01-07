@@ -43,11 +43,11 @@ Komponen utama:
 ### 📊 Diagram Alur Data (Streaming)
 ```mermaid
 flowchart LR
-  A[Producer: dummy sensor data] -->|Kafka topic: telemetry| B[Kafka Broker]
-  B --> C[Stream Processor]
+  A["Producer: dummy sensor data"] -->|Kafka topic: telemetry| B["Kafka Broker"]
+  B --> C["Stream Processor"]
   C -->|Kafka topic: alerts| B
-  B --> D[Dashboard Backend (Flask + Socket.IO)]
-  D --> E[Web Dashboard (Chart.js + Bootstrap)]
+  B --> D["Dashboard Backend: Flask + SocketIO"]
+  D --> E["Web Dashboard: ChartJS + Bootstrap"]
 ```
 
 ---
@@ -226,12 +226,3 @@ Alert akan dibuat jika:
   - tambahkan notifikasi (email/WA/Telegram),
   - simpan histori ke database untuk analisis/prediksi.
 
----
-
-## 🔗 Repository
-- `https://github.com/adfdhli7/Projek-PID.git`
-
----
-
-## 📧 Contact
-- `email_anda@student.ub.ac.id`
